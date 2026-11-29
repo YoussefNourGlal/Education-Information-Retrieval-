@@ -3,6 +3,7 @@ import math
 from pathlib import Path
 
 
+
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 OUTPUT_DIR = PROJECT_DIR / "outputs"
 
@@ -13,7 +14,10 @@ TFIDF_FILE = OUTPUT_DIR / "tf_idf_matrix.csv"
 LENGTH_FILE = OUTPUT_DIR / "document_vector_lengths.csv"
 NORMALIZED_FILE = OUTPUT_DIR / "normalized_tf_idf.csv"
 
-DOC_IDS = [f"d{i}" for i in range(1, 11)]
+
+def _docs(matrix):
+    return list(next(iter(matrix.values())))
+
 
 
 def load_weighted_tf():
@@ -21,13 +25,14 @@ def load_weighted_tf():
 
     with open(WTF_FILE, "r", encoding="utf-8", newline="") as file:
         reader = csv.DictReader(file)
+        doc_ids = [c for c in reader.fieldnames if c != "term"]
 
         for row in reader:
             term = row["term"]
 
             weighted_tf[term] = {
                 doc: float(row[doc])
-                for doc in DOC_IDS
+                for doc in doc_ids
             }
 
     return weighted_tf
@@ -46,6 +51,7 @@ def load_idf():
 
 
 def calculate_tfidf(weighted_tf, idf):
+    DOC_IDS = _docs(weighted_tf)
 
     tfidf = {}
 
@@ -63,6 +69,7 @@ def calculate_tfidf(weighted_tf, idf):
 
 
 def calculate_document_lengths(tfidf):
+    DOC_IDS = _docs(tfidf)
 
     lengths = {}
 
@@ -79,6 +86,7 @@ def calculate_document_lengths(tfidf):
 
 
 def normalize_tfidf(tfidf, lengths):
+    DOC_IDS = _docs(tfidf)
 
     normalized = {}
 
@@ -99,6 +107,7 @@ def normalize_tfidf(tfidf, lengths):
 
 
 def save_matrix(file_path, matrix):
+    DOC_IDS = _docs(matrix)
 
     with open(file_path, "w", encoding="utf-8", newline="") as file:
 
@@ -117,6 +126,7 @@ def save_matrix(file_path, matrix):
 
 
 def save_lengths(lengths):
+    DOC_IDS = list(lengths)
 
     with open(LENGTH_FILE, "w", encoding="utf-8", newline="") as file:
 
@@ -133,6 +143,7 @@ def save_lengths(lengths):
 
 
 def display_results(tfidf, lengths, normalized):
+    DOC_IDS = _docs(tfidf)
 
     print("\n========== TF-IDF MATRIX ==========")
 
