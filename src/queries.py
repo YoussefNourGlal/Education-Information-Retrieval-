@@ -1,6 +1,8 @@
 import json
 from pathlib import Path
 
+from common import natural_key
+
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 INDEX_FILE = PROJECT_DIR / "outputs" / "positional_index.json"
 
@@ -20,7 +22,7 @@ def load_index():
 
 
 def doc_sort_key(doc_id):
-    return int(doc_id[1:])
+    return natural_key(doc_id)
 
 
 #  Phrase Query (exact, contiguous)
