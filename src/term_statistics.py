@@ -1,5 +1,6 @@
 import json
 import math
+from common import load_doc_ids
 from pathlib import Path
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
@@ -8,8 +9,6 @@ TF_FILE = PROJECT_DIR / "outputs" / "tf_matrix.csv"
 WTF_FILE = PROJECT_DIR / "outputs" / "weighted_tf_matrix.csv"
 DF_IDF_FILE = PROJECT_DIR / "outputs" / "df_idf.csv"
 
-N = 10
-DOC_IDS = [f"d{i}" for i in range(1, N + 1)]
 
 
 def load_index():
@@ -19,6 +18,8 @@ def load_index():
 
 def compute_term_statistics(index):
     terms = sorted(index)
+    DOC_IDS = load_doc_ids(index)
+    N = len(DOC_IDS)  # real number of documents
     tf, wtf, df, idf = {}, {}, {}, {}
 
     for term in terms:
@@ -41,6 +42,7 @@ def compute_term_statistics(index):
 
 
 def display_results(terms, tf, df, idf):
+    DOC_IDS = list(next(iter(tf.values())))
     print("\n========== RAW TF ==========")
     print("term".ljust(15) + "".join(d.rjust(6) for d in DOC_IDS))
     for term in terms:
@@ -53,6 +55,7 @@ def display_results(terms, tf, df, idf):
 
 
 def save_results(terms, tf, wtf, df, idf):
+    DOC_IDS = list(next(iter(tf.values())))
     with open(TF_FILE, "w", encoding="utf-8") as f:
         f.write("term," + ",".join(DOC_IDS) + "\n")
         for term in terms:
