@@ -15,7 +15,7 @@ os.environ["PYSPARK_DRIVER_PYTHON"] = sys.executable
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 
-# Spark workers must be able to import this folder (needed when run through main.py)
+
 _SRC = str(Path(__file__).resolve().parent)
 os.environ["PYTHONPATH"] = _SRC + os.pathsep + os.environ.get("PYTHONPATH", "")
 if _SRC not in sys.path:

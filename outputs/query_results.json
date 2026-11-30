@@ -1,0 +1,175 @@
+[
+    {
+        "query": "online learning",
+        "query_vector_length": 0.40957026396349017,
+        "query_terms": {
+            "online": {
+                "tfidf": 0.3979400086720376,
+                "normalized": 0.9716037605393899
+            },
+            "learning": {
+                "tfidf": 0.09691001300805642,
+                "normalized": 0.23661388908032432
+            }
+        },
+        "matched_documents": [
+            "d1",
+            "d2",
+            "d5",
+            "d9"
+        ],
+        "similarity": {
+            "d1": 1.0,
+            "d2": 0.4226417138518684,
+            "d5": 0.44760106877667394,
+            "d9": 0.19385722365213467
+        },
+        "ranking": [
+            "d1",
+            "d5",
+            "d2",
+            "d9"
+        ],
+        "ranked_scores": [
+            [
+                "d1",
+                1.0
+            ],
+            [
+                "d5",
+                0.44760106877667394
+            ],
+            [
+                "d2",
+                0.4226417138518684
+            ],
+            [
+                "d9",
+                0.19385722365213467
+            ]
+        ]
+    },
+    {
+        "query": "student assessment",
+        "query_vector_length": 0.40957026396349017,
+        "query_terms": {
+            "student": {
+                "tfidf": 0.09691001300805642,
+                "normalized": 0.23661388908032432
+            },
+            "assessment": {
+                "tfidf": 0.3979400086720376,
+                "normalized": 0.9716037605393899
+            }
+        },
+        "matched_documents": [
+            "d3",
+            "d5",
+            "d8"
+        ],
+        "similarity": {
+            "d3": 0.4226417138518684,
+            "d5": 0.30505859891717946,
+            "d8": 0.2730705825586039
+        },
+        "ranking": [
+            "d3",
+            "d5",
+            "d8"
+        ],
+        "ranked_scores": [
+            [
+                "d3",
+                0.4226417138518684
+            ],
+            [
+                "d5",
+                0.30505859891717946
+            ],
+            [
+                "d8",
+                0.2730705825586039
+            ]
+        ]
+    },
+    {
+        "query": "online learning AND student assessment",
+        "query_vector_length": 0.5792198220418963,
+        "query_terms": {
+            "online": {
+                "tfidf": 0.3979400086720376,
+                "normalized": 0.6870276077037532
+            },
+            "learning": {
+                "tfidf": 0.09691001300805642,
+                "normalized": 0.16731128549161894
+            },
+            "student": {
+                "tfidf": 0.09691001300805642,
+                "normalized": 0.16731128549161894
+            },
+            "assessment": {
+                "tfidf": 0.3979400086720376,
+                "normalized": 0.6870276077037532
+            }
+        },
+        "matched_documents": [
+            "d5"
+        ],
+        "similarity": {
+            "d5": 0.5322107549519371
+        },
+        "ranking": [
+            "d5"
+        ],
+        "ranked_scores": [
+            [
+                "d5",
+                0.5322107549519371
+            ]
+        ]
+    },
+    {
+        "query": "online learning AND NOT student assessment",
+        "query_vector_length": 0.40957026396349017,
+        "query_terms": {
+            "online": {
+                "tfidf": 0.3979400086720376,
+                "normalized": 0.9716037605393899
+            },
+            "learning": {
+                "tfidf": 0.09691001300805642,
+                "normalized": 0.23661388908032432
+            }
+        },
+        "matched_documents": [
+            "d1",
+            "d2",
+            "d9"
+        ],
+        "similarity": {
+            "d1": 1.0,
+            "d2": 0.4226417138518684,
+            "d9": 0.19385722365213467
+        },
+        "ranking": [
+            "d1",
+            "d2",
+            "d9"
+        ],
+        "ranked_scores": [
+            [
+                "d1",
+                1.0
+            ],
+            [
+                "d2",
+                0.4226417138518684
+            ],
+            [
+                "d9",
+                0.19385722365213467
+            ]
+        ]
+    }
+]
