@@ -1,10 +1,21 @@
 import json
+import re
+import sys
 from pathlib import Path
 
-from common import natural_key
+try:
+    from common import natural_key
+except ImportError:
+    def natural_key(text):
+        return [
+            int(part) if part.isdigit() else part
+            for part in re.split(r"(\d+)", text)
+        ]
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 INDEX_FILE = PROJECT_DIR / "outputs" / "positional_index.json"
+
+TERM_QUERIES = ["learning", "assessment"]
 
 PHRASE_QUERIES = ["online learning", "student assessment"]
 
@@ -23,6 +34,23 @@ def load_index():
 
 def doc_sort_key(doc_id):
     return natural_key(doc_id)
+
+
+#  Term Query (single word)
+
+def term_query(index, term):
+
+    term = term.lower().strip()
+
+    if term not in index:
+        return {}
+
+    return {
+        doc_id: positions
+        for doc_id, positions in sorted(
+            index[term].items(), key=lambda item: doc_sort_key(item[0])
+        )
+    }
 
 
 #  Phrase Query (exact, contiguous)
@@ -75,7 +103,7 @@ def parse_boolean_query(query):
 
 
 def boolean_query(index, query):
-
+    
     first, operator, second = parse_boolean_query(query)
 
     first_docs = set(phrase_query(index, first))
@@ -89,7 +117,20 @@ def boolean_query(index, query):
     return sorted(result, key=doc_sort_key), first, second, operator
 
 
-# Display
+#  Display
+
+def display_term_results(term, matches):
+    print(f'\nTerm query: "{term}"')
+
+    if not matches:
+        print("    No matching documents.")
+        return
+
+    print("    Document   Positions")
+
+    for doc_id, positions in matches.items():
+        print(f"    {doc_id.ljust(10)} {', '.join(map(str, positions))}")
+
 
 def display_phrase_results(phrase, matches, phrase_length):
     print(f'\nPhrase query: "{phrase}"')
@@ -112,10 +153,37 @@ def display_boolean_results(query, docs):
     print(f'\nBoolean query: "{query}"')
     print("    Matching documents:", ", ".join(docs) if docs else "None")
 
+
+#  Run any single query (type detected automatically)
+
+def run_query(index, query):
+    """
+    Contains AND / AND NOT -> Boolean, one word -> Term, otherwise Phrase.
+    """
+    if " AND " in query:
+        docs, *_ = boolean_query(index, query)
+        display_boolean_results(query, docs)
+    elif len(query.split()) == 1:
+        display_term_results(query, term_query(index, query))
+    else:
+        display_phrase_results(
+            query, phrase_query(index, query), len(query.split())
+        )
+
+
 # Main
 
 def main():
     index = load_index()
+
+
+    if len(sys.argv) > 1:
+        run_query(index, " ".join(sys.argv[1:]))
+        return
+
+    print("\n========== TERM QUERIES ==========")
+    for term in TERM_QUERIES:
+        display_term_results(term, term_query(index, term))
 
     print("\n========== PHRASE QUERIES ==========")
     for phrase in PHRASE_QUERIES:
